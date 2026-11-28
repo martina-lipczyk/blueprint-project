@@ -1,0 +1,18 @@
+{
+    "puzzle":[
+        {"name": "MineSweepers", "url": "https://idev.games/embed/minesweepers", "img": "mineSweeper.png"},
+        {"name": "Sophie the Slug", "url": "https://idev.games/embed/sophie-the-slug", "img": "sophieTheSlug.png"}
+    ],
+    "action":[
+        {"name": "Geometry Dash", "url": "https://www.onlinegames.io/games/2023/q2/geometry-dash-freezenova/index.html", "img": "geoDash.png"},
+        {"name": "Neon Racer", "url": "https://www.onlinegames.io/games/2021/4/neon-racer/index.html", "img": "neonRacing.png"}
+    ],
+    "kids":[
+        {"name": "Disney Memory Game", "url": "https://memory-card-psi-nine.vercel.app/", "img": "disneyMemory.png"},
+        {"name": "Cross The Road", "url": "https://www.onlinegames.io/games/2023/unity/cross-the-road/index.html", "img": "crossRoad.png"}
+    ],
+    "misc":[
+        {"name": "Gem Clicker", "url": "https://idev.games/embed/gem-clicker", "img": "gemClicker.png"},
+        {"name": "Silent Dot", "url": "https://idev.games/embed/silent-dot", "img": "silentDot.png"}
+    ] 
+}
