@@ -58,14 +58,12 @@ function Kids()
         <>
         <div className = "kids games-container">
             <div className = "kids head"><h1>Kids Games</h1></div>
-            <div className = {`kids game ${isLoaded === 1? 'open' : ''}`}>
-                <h2>Disney Memory Game</h2>
-                <GameCard url = "https://memory-card-psi-nine.vercel.app/" isShown = {gameShown === 1} onClick = {()=> handleClick(1)} isLoaded = {isLoaded === 1} img = "disneyMemory.png" onLoad ={() => setIsLoaded(1)}/>
-            </div> 
-            <div className = {`kids game ${isLoaded === 2? 'open' : ''}`}>
-                <h2>Cross The Road</h2>
-                <GameCard url = "https://www.onlinegames.io/games/2023/unity/cross-the-road/index.html" isShown = {gameShown === 2} isLoaded = {isLoaded === 2} onClick = {()=> handleClick(2)} img = "crossRoad.png" onLoad ={() => setIsLoaded(2)}/>
-            </div> 
+            {gameList?.map((game) => (
+                <div key = {game.name} className = {`kids game ${isLoaded === (gameList.indexOf(game) + 1) ? 'open' : ''}`}>
+                    <h2>{game.name}</h2>
+                    <GameCard url = {game.url} isShown = {gameShown === (gameList.indexOf(game) + 1)} isLoaded = {isLoaded === (gameList.indexOf(game) + 1)} onClick = {()=> handleClick(gameList.indexOf(game) + 1)} img = {game.img} onLoad = {() => setIsLoaded(gameList.indexOf(game) + 1)}/>
+                </div>
+            ))}
         </div>
         </>
     )

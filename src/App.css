@@ -214,6 +214,9 @@
   background-color: rgb(198, 218, 198);
 }
 
+
+
+
 .game.puzzle.open iframe {
   height: 65vh;
   width: 50vw;
@@ -232,18 +235,22 @@ iframe{
   border: none;
   background-color: rgb(243, 248, 235);
   animation: fadeIn 0.5s ease forwards;
-  overflow: hidden;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-iframe::-webkit-scrollbar
-{
-  display:none;
 }
 @keyframes fadeIn {
   from {opacity: 0;}
   to {opacity: 1}
 }
+
+.game.misc iframe, .game.puzzle iframe, .game.action iframe{
+  overflow: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.game.misc iframe::-webkit-scrollbar, .game.puzzle iframe::-webkit-scrollbar, .game.action iframe::-webkit-scrollbar
+{
+  display:none;
+}
+
 
 nav{
   border: 2px solid black;
