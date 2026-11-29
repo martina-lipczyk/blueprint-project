@@ -33,17 +33,7 @@ function Puzzle(){
     {
         // set isLoaded to 0 so that the previous game that was loaded and displayed shrinks down first before other one is loaded
         setIsLoaded(0);
-        if (gameShown === 2)
-        {
-            setGameShown(1);
-        }
-        else if (gameShown === 1)
-        {
-            setGameShown(2);
-        }
-        else { // if none of the games is shown (user just came to page)
-            setGameShown(index);
-        }
+        setGameShown(index);
     }
 
     // gameList.indexOf(game) + 1 : indexing starts at 0, so adding 1 makes sure the onclick function and state variable function like they're supposed to

@@ -83,13 +83,13 @@
 
 .games-container.puzzle {
   background-image: url(/puzzleBG.png);
-  background-size: cover;
+  background-size: 100%;
   font-family: "Fragment Core", Arial, Helvetica, sans-serif;
 }
 
 .games-container.action {
   background-image: url(/actionBG.png);
-  background-size: cover;
+  background-size: 100%;
   font-family: "Husky Stash", Arial, Helvetica, sans-serif;
 }
 
