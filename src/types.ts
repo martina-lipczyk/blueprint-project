@@ -21,28 +21,31 @@ export interface gameProps {
 }
 
 export interface WordleHint {
-    tier: number;     
+    tier: number;      
     label: string;     
-    text: string;      
+    text: string;     
     icon: string;      
 }
 
-export interface WordleToday {
-    date: string;            
-    puzzle_number: number;   
-    editor: string;
-    word_length: number;
-    solution: string;
-    hints: WordleHint[];
+
+export interface WordleAnswer {
+    game: number;       
+    date: string;       
+    day_name: string;   
+    answer: string;    
+    difficulty: number;  
 }
 
-export interface WordleTodayResponse {
-    status: string;          
-    data: WordleToday;
-    attribution: {
-        notice: string;
-        website: string;
-    };
+export interface WordleAnswersResponse {
+    count: number;
+    results: WordleAnswer[];
+}
+
+export interface WordlePuzzle {
+    game: number;
+    date: string;
+    answer: string;
+    hints: WordleHint[];
 }
 
 
