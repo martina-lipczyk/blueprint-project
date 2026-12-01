@@ -140,15 +140,20 @@
   padding: 1rem;
   height: 18rem;
   width: 19rem;
-  transition: height 0.15s ease, width 0.15s ease;
-  /*animate it later to however you want it*/
+  transition: height 0.25s ease, width 0.25s ease;
   animation: slideIn 0.7s ease-out;
   box-shadow: 0px 0px 1rem var(--darkGreenShadow)
 }
 
-.game.open {
+.game.open, .game.loading {
   height: auto;
   width: auto;
+  animation: 0.8s flipOpen ease;
+}
+/*using rotateX along with the size transitions makes the game loading and appearing smoother*/
+@keyframes flipOpen{
+  from {transform: rotateX(90deg);}
+  to {transform: rotateX(0);}
 }
 
 .game.kids, .head.kids{
@@ -197,13 +202,22 @@
   border: 2px solid rgb(182, 140, 146);
   box-shadow: 0px 0px 0.2rem rgb(124, 155, 124);
   cursor: pointer;
+  transition: transform 0.2s ease;
 }
 .game > button:hover{
   background-color: rgb(228, 194, 200);
 }
+.game > button:focus{
+  transform: scale(1.1);
+}
 
 .game.puzzle > button {
   font-family: "Fragment Core", Arial, Helvetica, sans-serif;
+  font-weight: bold;
+}
+
+.game.misc > button {
+  font-family: "Metropolis", Arial, Helvetica, sans-serif;
 }
 
 .game.action > button {
@@ -213,9 +227,6 @@
 .game.action > button:hover{
   background-color: rgb(198, 218, 198);
 }
-
-
-
 
 .game.puzzle.open iframe {
   height: 65vh;
@@ -240,7 +251,6 @@ iframe{
   from {opacity: 0;}
   to {opacity: 1}
 }
-
 .game.misc iframe, .game.puzzle iframe, .game.action iframe{
   overflow: hidden;
   scrollbar-width: none;
@@ -250,7 +260,6 @@ iframe{
 {
   display:none;
 }
-
 
 nav{
   border: 2px solid black;

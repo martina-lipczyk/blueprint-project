@@ -6,8 +6,8 @@ function GameCard({url, isShown, isLoaded, img, onClick, onLoad}: gameProps)
         <>
             {isShown? (
                 <>
-                <iframe src = {url} onLoad = {onLoad}/> 
                 {!isLoaded && <h2>Loading...</h2>}
+                <iframe src = {url} onLoad = {onLoad}/> 
                 </>
             )
             : <>

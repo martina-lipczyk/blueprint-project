@@ -8,6 +8,7 @@ function Misc()
     const [gameShown, setGameShown] = useState(0);
     const [isLoaded, setIsLoaded] = useState(0);
     const [gameList, setGameList] = useState<Game[] | null>(null);
+    const [error, setError] = useState<string | null>(null);
 
     // fetches the misc game data from games.json
     useEffect(()=>{
@@ -20,8 +21,8 @@ function Misc()
                     let allGames:GameLists = await response.json();
                     setGameList(allGames.misc);
                 }
-            } catch (error) {
-                console.log(error);
+            } catch (error: any) {
+                setError(error);
             }
         }
         loadData();
@@ -43,8 +44,9 @@ function Misc()
         <>
         <div className = "misc games-container">
             <div className = "misc head"><h1>Miscellaneous</h1></div>
-            {gameList?.map((game) => (
-                <div key = {game.name} className = {`misc game ${isLoaded === (gameList.indexOf(game) + 1) ? 'open' : ''}`}>
+            {error ? <div className = "game"> {error} </div>
+                : gameList?.map((game) => (
+                <div key = {game.name} className = {`misc game ${isLoaded === (gameList.indexOf(game) + 1) ? 'open' : ''} ${isLoaded === 0 && gameShown === (gameList.indexOf(game) + 1) ? 'loading' : ''}`}>
                     <h2>{game.name}</h2>
                     <GameCard url = {game.url} isShown = {gameShown === (gameList.indexOf(game) + 1)} isLoaded = {isLoaded === (gameList.indexOf(game) + 1)} onClick = {()=> handleClick(gameList.indexOf(game) + 1)} img = {game.img} onLoad = {() => setIsLoaded(gameList.indexOf(game) + 1)}/>
                 </div>

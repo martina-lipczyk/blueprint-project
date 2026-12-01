@@ -8,6 +8,7 @@ function Kids()
     const [gameShown, setGameShown] = useState(0);
     const [isLoaded, setIsLoaded] = useState(0);
     const [gameList, setGameList] = useState<Game[] | null>(null);
+    const [error, setError] = useState<string | null>(null);
 
     // fetches the kids game data from games.json
     useEffect(()=>{
@@ -20,8 +21,8 @@ function Kids()
                     let allGames:GameLists = await response.json();
                     setGameList(allGames.kids);
                 }
-            } catch (error) {
-                console.log(error);
+            } catch (error: any) {
+                setError(error);
             }
         }
         loadData();
@@ -48,8 +49,9 @@ function Kids()
         <>
         <div className = "kids games-container">
             <div className = "kids head"><h1>Kids Games</h1></div>
-            {gameList?.map((game) => (
-                <div key = {game.name} className = {`kids game ${isLoaded === (gameList.indexOf(game) + 1) ? 'open' : ''}`}>
+            {error ? <div className = "game"> {error} </div>
+                : gameList?.map((game) => (
+                <div key = {game.name} className = {`kids game ${isLoaded === (gameList.indexOf(game) + 1) ? 'open' : ''} ${isLoaded === 0 && gameShown === (gameList.indexOf(game) + 1) ? 'loading' : ''}`}>
                     <h2>{game.name}</h2>
                     <GameCard url = {game.url} isShown = {gameShown === (gameList.indexOf(game) + 1)} isLoaded = {isLoaded === (gameList.indexOf(game) + 1)} onClick = {()=> handleClick(gameList.indexOf(game) + 1)} img = {game.img} onLoad = {() => setIsLoaded(gameList.indexOf(game) + 1)}/>
                 </div>

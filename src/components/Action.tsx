@@ -7,6 +7,7 @@ function Action(){
     const [gameShown, setGameShown] = useState(0);
     const [isLoaded, setIsLoaded] = useState(0);
     const [gameList, setGameList] = useState<Game[] | null>(null);
+    const [error, setError] = useState<string | null>(null);
 
     // fetches the action game data from games.json
     useEffect(()=>{
@@ -14,13 +15,13 @@ function Action(){
         async function loadData(){
             try {
                 let response = await fetch("/games.json");
-                if (!response.ok) {throw new Error("error loading data")}
+                if (!response.ok) {throw new Error("error loading games")}
                 if (!ignore){
                     let allGames:GameLists = await response.json();
                     setGameList(allGames.action);
                 }
-            } catch (error) {
-                console.log(error);
+            } catch (error: any) {
+                setError(error);
             }
         }
         loadData();
@@ -41,8 +42,9 @@ function Action(){
         <>
         <div className = "action games-container">
             <div className = "action head"><h1>Action Games</h1></div>
-            {gameList?.map((game) => (
-                <div key = {game.name} className = {`action game ${isLoaded === (gameList.indexOf(game) + 1) ? 'open' : ''}`}>
+            {error ? <div className = "game"> {error} </div>
+                : gameList?.map((game) => (
+                <div key = {game.name} className = {`action game ${isLoaded === (gameList.indexOf(game) + 1) ? 'open' : ''} ${isLoaded === 0 && gameShown === (gameList.indexOf(game) + 1) ? 'loading' : ''}`}>
                     <h2>{game.name}</h2>
                     <GameCard url = {game.url} isShown = {gameShown === (gameList.indexOf(game) + 1)} isLoaded = {isLoaded === (gameList.indexOf(game) + 1)} onClick = {()=> handleClick(gameList.indexOf(game) + 1)} img = {game.img} onLoad = {() => setIsLoaded(gameList.indexOf(game) + 1)}/>
                 </div>
