@@ -16,6 +16,7 @@ function App() {
         <li><Link to = "/puzzle">Puzzle Games</Link></li>
         <li><Link to = "/action">Action Games</Link></li>
         <li><Link to = "/misc">Miscellaneous</Link></li>
+        <li><Link to = "/hints">Wordle Hints</Link></li>
       </ul>
     </>
   )

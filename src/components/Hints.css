@@ -1,0 +1,220 @@
+
+.hints-container {
+  --hintGreen: rgb(214, 237, 204);
+  --hintGreenDark: rgb(76, 122, 84);
+  --hintGreenMid: rgb(150, 194, 148);
+  --hintPink: rgb(214, 112, 146);
+  --hintPinkSoft: rgb(255, 214, 226);
+  --hintPinkShadow: rgba(214, 112, 146, 0.45);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  min-height: 100vh;
+  padding: 2rem 1rem 3rem;
+  background-color: var(--hintGreen);
+  background-image:
+    linear-gradient(rgba(76, 122, 84, 0.08) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(76, 122, 84, 0.08) 2px, transparent 2px);
+  background-size: 24px 24px;
+  font-family: "Metropolis", Arial, Helvetica, sans-serif;
+  color: var(--hintGreenDark);
+  animation: fadeIn 0.5s ease;
+}
+
+.hints-head {
+  width: min(50rem, 90vw);
+  text-align: center;
+  padding: 1.5rem 2rem;
+  background-color: white;
+  border: 5px solid var(--hintGreenDark);
+  border-radius: 1.5rem;
+  box-shadow: 0 0 1rem var(--hintPinkShadow);
+}
+.hints-head h1 {
+  font-family: "Press Start 2P", monospace;
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  color: var(--hintPink);
+  text-shadow: 3px 3px 0 var(--hintPinkSoft);
+  margin-bottom: 0.75rem;
+}
+.hints-intro {
+  margin-top: 0.5rem;
+  color: var(--hintPink);
+}
+
+.hints-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem 2rem;
+  background: white;
+  border: 3px dashed var(--hintGreenMid);
+  border-radius: 1rem;
+}
+.hints-status.error {
+  border-color: var(--hintPink);
+  color: var(--hintPink);
+}
+.pixel-spinner {
+  width: 2rem;
+  height: 2rem;
+  background: var(--hintPink);
+  animation: pixelSpin 1s steps(4) infinite;
+}
+@keyframes pixelSpin {
+  to { transform: rotate(360deg); }
+}
+
+.hint-progress {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.7rem;
+}
+
+.hint-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+  width: min(60rem, 92vw);
+}
+
+.hint-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  min-height: 9rem;
+  background-color: var(--hintGreenMid);
+  border: 4px solid var(--hintGreenDark);
+  border-radius: 1rem;
+  box-shadow: 0 0 0.8rem var(--hintPinkShadow);
+  animation: slideIn 0.6s ease-out;
+  transition: background-color 0.3s ease, transform 0.15s ease;
+}
+.hint-card.revealed {
+  background-color: white;
+  animation: flipIn 0.4s ease;
+}
+.hint-card.answer.revealed {
+  background-color: var(--hintPinkSoft);
+  border-color: var(--hintPink);
+  grid-column: 1 / -1;   /* answer card stretches the full width */
+  text-align: center;
+}
+.hint-card.answer.revealed .hint-text {
+  font-family: "Press Start 2P", monospace;
+  font-size: 2rem;
+  letter-spacing: 0.5rem;
+  color: var(--hintPink);
+}
+@keyframes flipIn {
+  from { transform: rotateY(90deg); }
+  to   { transform: rotateY(0); }
+}
+
+.hint-card-top {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.hint-card.answer .hint-card-top { justify-content: center; }
+.hint-card h3 {
+  font-size: 0.95rem;
+  color: var(--hintGreenDark);
+}
+.hint-icon { font-size: 1.3rem; }
+
+.hint-card > button { margin-top: auto; }   /* pushes the button to the bottom of the card */
+
+.hint-text {
+  font-family: Arial, Helvetica, sans-serif;   /* plain font so longer hints are easy to read */
+  white-space: pre-line;   /* keeps the line breaks that come from the API */
+  line-height: 1.4;
+  font-size: 0.9rem;
+}
+
+.hints-container button {
+  padding: 0.5rem 1.5rem;
+  border-radius: 0.85rem;
+  background-color: var(--hintPinkSoft);
+  border: 2px solid var(--hintPink);
+  color: var(--hintGreenDark);
+  font-family: "Metropolis", Arial, Helvetica, sans-serif;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 0.2rem var(--hintGreenDark);
+}
+.hints-container button:hover:not(:disabled) {
+  background-color: rgb(240, 186, 203);
+}
+.hints-container button:disabled {
+  background-color: rgb(230, 230, 230);
+  border-color: rgb(180, 180, 180);
+  color: rgb(140, 140, 140);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.hints-container .reset-btn {
+  font-size: 0.75rem;
+  padding: 0.3rem 0.8rem;
+}
+
+.word-lookup {
+  width: min(40rem, 90vw);
+  padding: 1.5rem;
+  background: white;
+  border: 4px solid var(--hintGreenDark);
+  border-radius: 1.5rem;
+  box-shadow: 0 0 1rem var(--hintPinkShadow);
+  text-align: center;
+}
+.word-lookup h2 {
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.9rem;
+  color: var(--hintPink);
+  margin-bottom: 1rem;
+}
+.word-lookup form {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.word-lookup input {
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--hintGreenMid);
+  border-radius: 0.85rem;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2rem;
+}
+.word-lookup input:focus {
+  outline: 3px solid var(--hintPinkSoft);
+  border-color: var(--hintPink);
+}
+.word-lookup .status { margin-top: 1rem; }
+.word-lookup .status.error { color: var(--hintPink); }
+.lookup-result {
+  font-family: Arial, Helvetica, sans-serif;
+  margin-top: 1rem;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.lookup-result h3 { text-transform: capitalize; }
+.phonetic {
+  font-weight: normal;
+  font-size: 0.85rem;
+  color: var(--hintPink);
+}
+
+.credit {
+  font-size: 0.8rem;
+}
+.credit a { color: var(--hintPink); }
