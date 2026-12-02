@@ -3,8 +3,10 @@ import About from "./About"
 function Home(){
     return (
         <>
-        <h2 className = "home">Welcome to Gaming Gallery!</h2>
-        <About />
+        <div className = "home">
+            <h2 className = "header">Welcome to Gaming Gallery!</h2>
+            <About />
+        </div>
         </>
     )
 }
