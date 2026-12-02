@@ -1,7 +1,3 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import { Link } from "react-router"
 import { BrowserRouter, Routes, Route } from 'react-router'
 import Kids from "./components/Kids"
