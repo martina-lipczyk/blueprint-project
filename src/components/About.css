@@ -1,0 +1,92 @@
+/* Styles for the About Us section on the home page */
+
+.about {
+  --aboutGreen: rgb(214, 237, 204);
+  --aboutGreenDark: rgb(76, 122, 84);
+  --aboutGreenMid: rgb(193, 218, 184);
+  --aboutPink: rgb(214, 112, 146);
+  --aboutPinkSoft: rgb(255, 214, 226);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  min-height: 100vh;
+  padding: 4rem 1.5rem;
+  background-color: var(--aboutGreen);
+  font-family: "Metropolis", Arial, Helvetica, sans-serif;
+  color: var(--aboutGreenDark);
+  text-align: center;
+}
+
+.about-title {
+  font-family: "Press Start 2P", monospace;
+  font-size: clamp(1.4rem, 4vw, 2.5rem);
+  color: var(--aboutPink);
+  text-shadow: 3px 3px 0 var(--aboutPinkSoft);
+}
+
+.about-intro {
+  max-width: 40rem;
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+/* the two feature boxes sit side by side, and stack on small screens */
+.about-features {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.about-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  width: min(20rem, 85vw);
+  padding: 1.5rem;
+  background-color: white;
+  border: 5px solid var(--aboutGreenDark);
+  border-radius: 1.5rem;
+  box-shadow: 0 0 1rem rgba(214, 112, 146, 0.45);
+  transition: transform 0.2s ease;
+}
+.about-card:hover {
+  transform: translateY(-0.4rem);
+}
+
+.about-icon {
+  font-size: 2.5rem;
+}
+
+.about-card h3 {
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.9rem;
+  color: var(--aboutPink);
+}
+
+.about-card p {
+  line-height: 1.5;
+  flex-grow: 1;   /* keeps both buttons lined up at the bottom */
+}
+
+.about-button {
+  padding: 0.5rem 1.5rem;
+  border-radius: 0.85rem;
+  background-color: var(--aboutPinkSoft);
+  border: 2px solid var(--aboutPink);
+  color: var(--aboutGreenDark);
+  text-shadow: none;   /* the site's link style adds a shadow - not wanted on buttons */
+  font-weight: bold;
+  box-shadow: 0 0 0.2rem var(--aboutGreenDark);
+}
+.about-button:hover {
+  background-color: rgb(240, 186, 203);
+}
+
+.about-footer {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
