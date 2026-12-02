@@ -70,7 +70,7 @@
   align-items: center;
   gap: 1rem;
   min-height: 100vh;
-  animation: fadeIn 0.5s ease;
+  animation: fadeIn 1s ease;
 }
 
 .games-container.kids {
@@ -78,7 +78,6 @@
   font-family: "Matcha Style", Arial, Helvetica, sans-serif;
   background-image: url(/gustavorezende-kids-3171905.png);
   background-size: contain;
-  
 }
 
 .games-container.puzzle {
@@ -98,12 +97,13 @@
   background-size: 100%;
   font-family: "Metropolis", Arial, Helvetica, sans-serif;
   letter-spacing: 0.1rem;
+  color: rgb(84, 23, 53);
 }
 
 @keyframes slideIn {
   from {
     opacity: 0;
-    transform: translateY(-50vh);
+    transform: translateY(-30vh);
   }
   to {
     opacity: 1;
@@ -164,6 +164,7 @@
 .game.puzzle, .head.puzzle{
   background-color: antiquewhite;
   border: 5px solid rgb(195, 129, 128);
+  color: rgb(87, 57, 57);
   box-shadow: 0px 0px 1rem rgba(129, 114, 67, 0.759)
 }
 .game.puzzle > img {
@@ -214,6 +215,7 @@
 .game.puzzle > button {
   font-family: "Fragment Core", Arial, Helvetica, sans-serif;
   font-weight: bold;
+  color: rgb(87, 57, 57)
 }
 
 .game.misc > button {
@@ -261,6 +263,38 @@ iframe{
   display:none;
 }
 
-nav{
-  border: 2px solid black;
+nav, .all, .home {
+  font-family: "Press Start 2P", monospace, Arial, Helvetica, sans-serif;
 }
+nav {
+  padding: 1rem;
+  display: flex;
+  justify-content: center;
+  animation: fadeIn 0.5s ease forwards;
+  background-color: rgb(193, 218, 184);
+  position: sticky;
+  top: 0;
+  box-shadow: 0 0.05rem 1rem rgb(98, 125, 98);
+}
+/*if the root div has a games nav remove the box shadow from the home nav*/
+#root:has(.games-nav) .home-nav{
+  box-shadow: none;
+}
+.games-nav{
+  box-shadow: 0 1rem -0.5rem rgb(119, 148, 119);
+  clip-path: inset(0rem 0rem -1rem 0rem);
+}
+
+nav > ul 
+{
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+}
+a, .all, .home {
+  text-decoration: none;
+  color: rgb(214, 112, 146);
+  text-shadow: 2px 2px 0 rgb(255, 214, 226);
+}
+
+
