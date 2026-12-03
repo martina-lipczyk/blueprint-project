@@ -41,7 +41,10 @@ function Puzzle(){
     return (
         <>
         <div className = "puzzle games-container">
-            <div className = "puzzle head"><h1>Puzzle Games</h1></div>
+            <div className = "puzzle head">
+                <h1> 🧩 Puzzle Games</h1>
+                <p>Tease Your Brain and Solve Puzzles!</p>
+            </div>
             {error ? <div className = "game"> {error} </div>
                 : gameList?.map((game) => (
                 <div key = {game.name} className = {`puzzle game ${isLoaded === (gameList.indexOf(game) + 1) ? 'open' : ''} ${isLoaded === 0 && gameShown === (gameList.indexOf(game) + 1) ? 'loading' : ''}`}>

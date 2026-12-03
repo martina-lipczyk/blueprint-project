@@ -1,5 +1,6 @@
+import { useState, useEffect } from "react"
 import { Link } from "react-router"
-import { BrowserRouter, Routes, Route } from 'react-router'
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router'
 import Arcade from './components/Arcade'
 import Skill from './components/Skill'
 import Simulation from './components/Simulation'
@@ -15,18 +16,61 @@ import GamePage from './components/GamePage'
 
 import './App.css'
 
+function NavigationHeader() {
+  const [isScrolled, setsScrolled] = useState<boolean>(false);
+  const location = useLocation();
+  const HomePage = location.pathname === "/";
+
+  useEffect(() => {
+    const handleScroll = () => {
+      //setsScrolled(window.scrollY > 90);
+      if (window.scrollY > 40) {
+        setsScrolled(true);
+      } else if (window.scrollY < 10) {
+        setsScrolled(false);
+      }
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const collapsed = !HomePage || isScrolled;
+
+  return (
+    <div className={HomePage ? "hero-spacer" : ""}>
+      <header className={`site-header ${collapsed ? "collapsed" : "expanded"}`}>
+        <div className="brand-banner">
+          {!collapsed && <span className="hero-sparkle left">✦ ✧</span>}
+          <Link to="/" className="brand-title">
+            GAMING GALLERY
+          </Link>
+          {!collapsed && <span className="hero-sparkle right">✦ ✧</span>}
+        </div>
+
+        <nav className="home-nav">
+          <ul>
+            <li><Link to="/">Home</Link></li>
+            <li><Link to = "/games">Games</Link></li>
+            <li><Link to = "/hints">Wordle Hints</Link></li>
+          </ul>
+        </nav>
+      </header>
+    </div>
+  );
+}
+
 function App() {
   return (
     <>
       <BrowserRouter>
-        <nav className = "home-nav">
+        {/*<nav className = "home-nav">
           <ul>
             <li><Link to = "/">Home</Link></li>
             <li><Link to = "/games">Games</Link></li>
             <li><Link to = "/hints">Wordle Hints</Link></li>
           </ul> 
-        </nav>
-        
+        </nav>*/}
+        <NavigationHeader />
 
         <Routes>
           <Route index element = {<Home />}/>
