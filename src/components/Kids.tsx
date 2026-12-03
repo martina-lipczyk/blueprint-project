@@ -48,7 +48,10 @@ function Kids()
     return (
         <>
         <div className = "kids games-container">
-            <div className = "kids head"><h1>Kids Games</h1></div>
+            <div className = "kids head">
+                <h1>🧸 Kids Games</h1>
+                <p>fun, kid friendly games - that include some of your favorite characters!</p>
+            </div>
             {error ? <div className = "game"> {error} </div>
                 : gameList?.map((game) => (
                 <div key = {game.name} className = {`kids game ${isLoaded === (gameList.indexOf(game) + 1) ? 'open' : ''} ${isLoaded === 0 && gameShown === (gameList.indexOf(game) + 1) ? 'loading' : ''}`}>

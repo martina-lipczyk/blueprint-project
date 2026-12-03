@@ -55,7 +55,7 @@
 /*css*/
 *{
   --KidsBG: rgb(233, 247, 211);
-  --darkGreenShadow: rgb(93, 114, 93);
+  --darkGreenShadow: rgb(107, 128, 107);
   --actionBlue: rgb(90, 98, 190);
   --actionGreen: rgb(211, 234, 211);
   margin: 0px;
@@ -71,11 +71,11 @@
   gap: 1rem;
   min-height: 100vh;
   animation: fadeIn 1s ease;
+  font-family: "Press Start 2P", monospace, Arial, Helvetica, sans-serif;
 }
 
 .games-container.kids {
   background-color: var(--KidsBG);
-  font-family: "Matcha Style", Arial, Helvetica, sans-serif;
   background-image: url(/gustavorezende-kids-3171905.png);
   background-size: contain;
 }
@@ -83,20 +83,16 @@
 .games-container.puzzle {
   background-image: url(/puzzleBG.png);
   background-size: 100%;
-  font-family: "Fragment Core", Arial, Helvetica, sans-serif;
 }
 
 .games-container.action {
   background-image: url(/actionBG.png);
   background-size: 100%;
-  font-family: "Husky Stash", Arial, Helvetica, sans-serif;
 }
 
 .games-container.misc {
   background-image: url(/miscBG.png);
   background-size: 100%;
-  font-family: "Metropolis", Arial, Helvetica, sans-serif;
-  letter-spacing: 0.1rem;
   color: rgb(84, 23, 53);
 }
 
@@ -119,10 +115,20 @@
   padding-right:2rem;
   width:50vw;
   border-radius: 1.5rem;
-  box-shadow: 0px 0px 1rem var(--darkGreenShadow)
+  box-shadow: 0px 0px 1rem var(--darkGreenShadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
 }
+
 .head h1 {
   text-align: center;
+  font-size: 1.5rem;
+}
+
+.head p {
+  font-family: "Metropolis", Arial, Helvetica, sans-serif;
 }
 
 .head.action{
@@ -141,8 +147,13 @@
   height: 18rem;
   width: 19rem;
   transition: height 0.25s ease, width 0.25s ease;
+  transition: transform 0.2s ease;
   animation: slideIn 0.7s ease-out;
-  box-shadow: 0px 0px 1rem var(--darkGreenShadow)
+  font-size: 1rem;
+  font-family: "Metropolis", Arial, Helvetica, sans-serif;
+}
+.game:hover{
+  transform: translateY(-6px);
 }
 
 .game.open, .game.loading {
@@ -159,30 +170,41 @@
 .game.kids, .head.kids{
   background-color: var(--KidsBG);
   border: 5px solid rgb(60, 93, 60);
+  box-shadow: 0.5rem 0.5rem 0 var(--darkGreenShadow);
+}
+.game.kids > img {
+  box-shadow: 0.5rem 0.5rem 0 var(--darkGreenShadow);
 }
 
 .game.puzzle, .head.puzzle{
   background-color: antiquewhite;
   border: 5px solid rgb(195, 129, 128);
   color: rgb(87, 57, 57);
-  box-shadow: 0px 0px 1rem rgba(129, 114, 67, 0.759)
+  box-shadow: 0.4rem 0.4rem 0 rgb(236, 163, 162);
 }
 .game.puzzle > img {
-  box-shadow: 0px 0px 1rem rgba(129, 114, 67, 0.759);
+  box-shadow: 0.4rem 0.4rem 0 rgb(236, 163, 162);
 }
 
 .game.action{
   background: radial-gradient(var(--actionBlue), var(--actionGreen));
   border: 5px solid var(--actionBlue);
+  box-shadow: 0.5rem 0.5rem 0 rgb(151, 176, 225);
+}
+.action.head, .game.action > img{
+  box-shadow: 0.5rem 0.5rem 0 rgb(151, 176, 225);
 }
 
 .game.misc, .head.misc{
   background: linear-gradient(90deg, rgb(243, 173, 188),rgb(229, 213, 170));
   border: 5px solid rgb(207, 153, 180);
-  box-shadow: 0px 0px 1rem rgb(135, 135, 106);
+  box-shadow: 0.4rem 0.4rem 0 rgb(238, 238, 192);
 }
-.game.misc > img, .game.misc > button {
-  box-shadow: 0px 0px 1rem rgb(125, 125, 99);
+.game.misc > img{
+  box-shadow: 0.4rem 0.4rem 0 rgb(238, 238, 192);
+}
+.game.misc > button {
+  color: rgb(87, 57, 57);
 }
 
 .game > img {
@@ -199,7 +221,7 @@
   padding-bottom: 0.5rem;
   border-radius: 0.85rem;
   background-color: rgb(255, 226, 231);
-  font-family: "Matcha Style", Arial, Helvetica, sans-serif;
+  font-family: "Press Start 2P", monospace, Arial, Helvetica, sans-serif;
   border: 2px solid rgb(182, 140, 146);
   box-shadow: 0px 0px 0.2rem rgb(124, 155, 124);
   cursor: pointer;
@@ -213,13 +235,8 @@
 }
 
 .game.puzzle > button {
-  font-family: "Fragment Core", Arial, Helvetica, sans-serif;
   font-weight: bold;
   color: rgb(87, 57, 57)
-}
-
-.game.misc > button {
-  font-family: "Metropolis", Arial, Helvetica, sans-serif;
 }
 
 .game.action > button {

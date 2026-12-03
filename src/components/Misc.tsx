@@ -43,7 +43,10 @@ function Misc()
     return (
         <>
         <div className = "misc games-container">
-            <div className = "misc head"><h1>Miscellaneous</h1></div>
+            <div className = "misc head">
+                <h1>🎲 Miscellaneous</h1>
+                <p>Random Games to turn your brain off!</p>
+            </div>
             {error ? <div className = "game"> {error} </div>
                 : gameList?.map((game) => (
                 <div key = {game.name} className = {`misc game ${isLoaded === (gameList.indexOf(game) + 1) ? 'open' : ''} ${isLoaded === 0 && gameShown === (gameList.indexOf(game) + 1) ? 'loading' : ''}`}>

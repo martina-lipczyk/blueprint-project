@@ -41,7 +41,10 @@ function Action(){
     return (
         <>
         <div className = "action games-container">
-            <div className = "action head"><h1>Action Games</h1></div>
+            <div className = "action head">
+                <h1>⚡ Action Games</h1>
+                <p>Feel the Thrill and Play!</p>
+            </div>
             {error ? <div className = "game"> {error} </div>
                 : gameList?.map((game) => (
                 <div key = {game.name} className = {`action game ${isLoaded === (gameList.indexOf(game) + 1) ? 'open' : ''} ${isLoaded === 0 && gameShown === (gameList.indexOf(game) + 1) ? 'loading' : ''}`}>
