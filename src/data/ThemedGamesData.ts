@@ -9,11 +9,11 @@ export const themedGamesData: ThemedGame[] = [
   
   // --- SKILL / LEVEL ---
   { id: "stackfire", title: "Stack Fire Ball", category: "Skill/Level", embedUrl: "https://html5.gamedistribution.com/0ccc9c4304ad4c9788ac87ea179816f4/?gd_sdk_referrer_url=https://gamedistribution.com/games/stack-fire-ball/", thumbnail: "🔥", description: "Hold to smash through colorful platforms without hitting black blocks." },
-  { id: "hextris", title: "Hextris", category: "Skill/Level", embedUrl: "https://hextris.io/", thumbnail: "⬡", description: "Rotate the hexagon fast to match incoming colored bars." },
+  { id: "hextris", title: "Hextris", category: "Skill/Level", embedUrl: "https://www.kickitca-games.ucsd.edu/hextris/", thumbnail: "⬡", description: "Rotate the hexagon fast to match incoming colored bars." },
 
   // --- SIMULATION ---
   { id: "alchemy", title: "Little Alchemy 2", category: "Simulation", embedUrl: "https://littlealchemy2.com", thumbnail: "🧪", description: "Combine air, earth, fire, and water to craft an entire world." },
-  { id: "cookie", title: "Cookie Bakery", category: "Simulation", embedUrl: "https://leafthief.itch.io/cookies-bakery", thumbnail: "🍪", description: "Bake cookies, upgrade grandmas, and run a sweet empire." },
+  { id: "cookie", title: "Cookie Bakery", category: "Simulation", embedUrl: "https://stormyskitten.github.io/CookieClickerUnblocked/", thumbnail: "🍪", description: "Bake cookies, upgrade grandmas, and run a sweet empire." },
 
   // --- DESIGN / DECORATING ---
   { id: "pixilart", title: "Pixel Art Studio", category: "Design/Decorating", embedUrl: "https://www.pixilart.com/", thumbnail: "🎨", description: "Draw cute pixel sprites, cakes, and room decor on a canvas." },
