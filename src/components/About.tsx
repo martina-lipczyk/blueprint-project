@@ -1,16 +1,14 @@
 import { Link } from "react-router";
 import "./About.css";
 
-// describes one of the boxes in the About section
 interface AboutFeature {
     icon: string;
     title: string;
     text: string;
-    link: string;      // where the button goes
+    link: string;      
     linkText: string;
 }
 
-// the two main parts of the site - kept in a list so we can .map() over them
 const features: AboutFeature[] = [
     {
         icon: "🎮",
@@ -31,7 +29,6 @@ const features: AboutFeature[] = [
 function About()
 {
     return (
-        // id="about" lets the scroll transition find this section
         <section className="about" id="about">
             <h2 className="about-title">About Us</h2>
 
