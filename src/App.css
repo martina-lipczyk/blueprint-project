@@ -307,3 +307,87 @@ a, .all, .home {
 .home .header{
   margin-top: 2rem;
 }
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgb(193, 218, 184);
+  box-shadow: 0 4px 14px rgba(98, 125, 98, 0.35);
+  transition: all 0.35s ease;
+}
+
+.site-header.expanded {
+  padding: 2.8rem 1.5rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  background: linear-gradient(180deg, #b8e986 0%, rgb(193, 218, 184) 100%);
+  border-bottom: 4px solid #4c7a54;
+}
+
+.site-header.expanded .brand-banner {
+  background-color: #9be15d;
+  border: 4px solid #ffffff;
+  outline: 4px solid #4c7a54;
+  border-radius: 1.5rem;
+  padding: 1.5rem 2.5rem;
+  box-shadow: 0 8px 20px rgba(76, 122, 84, 0.25);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  animation: popIn 0.6s ease;
+}
+
+.site-header.expanded .brand-title {
+  font-family: "Press Start 2P", monospace;
+  font-size: clamp(1.4rem, 3.8vw, 2.5rem);
+  color: #ff5d9e;
+  text-shadow: 3px 3px 0 #ffffff;
+}
+
+.hero-sparkle {
+  color: #ffffff;
+  font-size: 1.5rem;
+}
+
+.site-header.collapsed {
+  padding: 0.75rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.site-header.collapsed .brand-title {
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.95rem;
+  color: rgb(214, 112, 146);
+  text-shadow: 2px 2px 0 rgb(255, 214, 226);
+}
+
+.site-header .home-nav {
+  position: static;
+  box-shadow: none;
+  padding: 0;
+  background: transparent;
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.hero-spacer {
+  min-height: 250px;
+  background-color: rgb(193, 218, 184);
+}
+

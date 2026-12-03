@@ -2,10 +2,11 @@ import type { ThemedGame } from "../components/ThemedGameCard.tsx";
 
 export const themedGamesData: ThemedGame[] = [
   // --- ARCADE ---
-  { id: "pacman", title: "Retro Pac-Man", category: "Arcade", embedUrl: "https://www.retrogames.cc/arcade-games/pac-man-midway-1.html", thumbnail: "👾", description: "Chomp all the pellets and dodge ghosts in this neon classic." },
-  { id: "tetris", title: "Pixel Tetris", category: "Arcade", embedUrl: "https://gamedistribution.com/games/pixel-tetrix-trails/", thumbnail: "🧱", description: "Stack falling blocks and clear lines for a high score." },
-  { id: "invaders", title: "Space Invaders", category: "Arcade", embedUrl: "https://www.free80sarcade.com/spaceinvaders.php", thumbnail: "🛸", description: "Defend the galaxy from waves of retro pixel aliens." },
-
+  { id: "pacman", title: "Retro Pac-Man", category: "Arcade", embedUrl: "https://www.retrogames.cc/embed/9406-pac-man-midway-1.html", thumbnail: "👾", description: "Chomp all the pellets and dodge ghosts in this neon classic." },
+  { id: "tetris", title: "Pixel Tetris", category: "Arcade", embedUrl: "https://html5.gamedistribution.com/21a7a36e1f2a4b5283476bdf3c1835d2/?gd_sdk_referrer_url=https://gamedistribution.com/games/pixeltris/", thumbnail: "🧱", description: "Stack falling blocks and clear lines for a high score." },
+  { id: "invaders", title: "Space Invaders", category: "Arcade", embedUrl: "https://www.retrogames.cc/embed/9909-space-invaders-dx-us-v2-1.html", thumbnail: "🛸", description: "Defend the galaxy from waves of retro pixel aliens." },
+  { id: "tetris-build", title: "Tetris Trails", category: "Arcade", embedUrl: "https://html5.gamedistribution.com/a794b2bf62214a149be97cc56dbb2cf8/?gd_sdk_referrer_url=https://gamedistribution.com/games/pixel-tetrix-trails/", thumbnail: "🧱", description: "Build and fit blocks in the structures to clear them and beat the levels for a high score." },
+  
   // --- SKILL / LEVEL ---
   { id: "stackfire", title: "Stack Fire Ball", category: "Skill/Level", embedUrl: "https://gamedistribution.com/games/stack-fire-ball/", thumbnail: "🔥", description: "Hold to smash through colorful platforms without hitting black blocks." },
   { id: "hextris", title: "Hextris", category: "Skill/Level", embedUrl: "https://hextris.io/", thumbnail: "⬡", description: "Rotate the hexagon fast to match incoming colored bars." },
