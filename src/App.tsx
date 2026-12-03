@@ -1,5 +1,9 @@
 import { Link } from "react-router"
 import { BrowserRouter, Routes, Route } from 'react-router'
+import Arcade from './components/Arcade'
+import Skill from './components/Skill'
+import Simulation from './components/Simulation'
+import Design from './components/Design'
 import Kids from "./components/Kids"
 import Puzzle from './components/Puzzle'
 import Home from './components/Home'
@@ -30,6 +34,10 @@ function App() {
 
           <Route path = "games" element = {<GamePage/>}>
             <Route index element = {<AllGames/>}/>
+            <Route path = "arcade" element = {<Arcade/>}/>
+            <Route path = "skill" element = {<Skill/>}/>
+            <Route path = "simulation" element = {<Simulation/>}/>
+            <Route path = "design" element = {<Design/>}/>
             <Route path = "kids" element = {<Kids/>}/>
             <Route path = "puzzle" element = {<Puzzle/>}/>
             <Route path = "action" element = {<Action/>}/>

@@ -1,0 +1,191 @@
+.category-world {
+  position: relative;
+  overflow: hidden;
+  min-height: 85vh;
+  padding: 2rem 1.5rem;
+  font-family: "Metropolis", "Space Mono", sans-serif;
+}
+
+.category-decos {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.c-deco {
+  position: absolute;
+  font-size: 2.2rem;
+  opacity: 0.85;
+}
+.c-deco-0 { top: 5%; left: 4%; }
+.c-deco-1 { top: 9%; right: 6%; }
+.c-deco-2 { bottom: 16px; left: 8%; font-size: 2.4rem; }
+.c-deco-3 { top: 48%; right: 3%; }
+.c-deco-4 { bottom: 16px; right: 10%; font-size: 2.4rem; }
+.c-deco-5 { top: 55%; left: 2%; }
+
+.category-banner, .category-grid, .category-console {
+  position: relative;
+  z-index: 2;
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.category-banner {
+  text-align: center;
+  padding: 1.1rem 1.5rem;
+  border-radius: 1.2rem;
+  margin-bottom: 1.8rem;
+}
+
+.category-banner h1 {
+  font-family: "Press Start 2P", monospace;
+  font-size: clamp(1rem, 2.4vw, 1.5rem);
+  margin-bottom: 0.5rem;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.4rem;
+}
+
+.themed-game-card {
+  border-radius: 1.2rem;
+  padding: 1.3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.themed-game-card:hover {
+  transform: translateY(-4px);
+}
+
+.themed-thumb {
+  font-size: 2.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.themed-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: bold;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  margin-bottom: 0.5rem;
+}
+
+.themed-game-card h3 {
+  margin-bottom: 0.4rem;
+}
+
+.themed-game-card p {
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.themed-play-btn, .category-close-btn {
+  margin-top: 1rem;
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.68rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  cursor: pointer;
+}
+
+.category-console {
+  padding: 1.2rem;
+  border-radius: 1.2rem;
+}
+
+.category-console-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.category-iframe {
+  width: 100%;
+  height: 540px;
+  border-radius: 0.85rem;
+  background: #000;
+}
+
+.category-fallback {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  text-align: right;
+}
+
+/* 1. ALL GAMES: DARK GREEN BORDER + VINE, WHITE LIGHT, FLOWERS & BERRIES */
+.category-world.garden-default {
+  background-color: #f4fae6;
+  color: #2d4739;
+  border: 28px solid #2d6a4f;
+  border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='80' height='80' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%232d6a4f'/%3E%3Cpath d='M0 40 Q 20 12, 40 40 T 80 40' fill='none' stroke='%2374c69d' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M0 40 Q 20 68, 40 40 T 80 40' fill='none' stroke='%23ffffff' stroke-width='3.5' stroke-linecap='round'/%3E%3Cellipse cx='20' cy='20' rx='6' ry='3' transform='rotate(-30 20 20)' fill='%2395d5b2'/%3E%3Cellipse cx='60' cy='60' rx='6' ry='3' transform='rotate(-30 60 60)' fill='%2395d5b2'/%3E%3Cg transform='translate(20, 26)'%3E%3Ccircle cx='0' cy='-5' r='4' fill='%23ff8fab'/%3E%3Ccircle cx='5' cy='0' r='4' fill='%23ff8fab'/%3E%3Ccircle cx='0' cy='5' r='4' fill='%23ff8fab'/%3E%3Ccircle cx='-5' cy='0' r='4' fill='%23ff8fab'/%3E%3Ccircle cx='0' cy='0' r='2.5' fill='%23ffd166'/%3E%3C/g%3E%3Ccircle cx='58' cy='52' r='4.5' fill='%23ff4d8d'/%3E%3Ccircle cx='65' cy='55' r='4' fill='%23ff758f'/%3E%3Ccircle cx='61' cy='59' r='3.5' fill='%23ff4d8d'/%3E%3C/svg%3E");
+  border-image-slice: 28;
+  border-image-repeat: round;
+}
+.garden-default .category-banner { background-color: #ffd166; border: 3px solid #e09f3e; color: #5c3d2e; }
+.garden-default .themed-game-card, .garden-default .category-console { background-color: #ffffff; border: 3px solid #74c69d; box-shadow: 5px 5px 0 #ff8fab; }
+.garden-default .themed-badge, .garden-default .themed-play-btn, .garden-default .category-close-btn { background-color: #ff4d8d; color: #ffffff; border: 2px solid #2d6a4f; }
+
+
+/* 2. ARCADE: BLACK STARRY SKY + NEON PINK & GREEN LINES */
+.category-world.arcade-neon {
+  background-color: #090a16;
+  color: #f8f9fa;
+  background-image:
+    radial-gradient(#ffffff 1px, transparent 1px),
+    linear-gradient(rgba(57, 255, 20, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 42, 133, 0.12) 1px, transparent 1px);
+  background-size: 60px 60px, 40px 40px, 40px 40px;
+}
+.arcade-neon .category-banner { background-color: #111326; border: 2px solid #39ff14; box-shadow: 0 0 12px #39ff14; }
+.arcade-neon .themed-game-card, .arcade-neon .category-console { background-color: #111326; border: 2px solid #ff2a85; box-shadow: 0 0 12px rgba(255, 42, 133, 0.75); }
+.arcade-neon .themed-game-card:hover { border-color: #39ff14; box-shadow: 0 0 15px #39ff14; }
+.arcade-neon .themed-badge, .arcade-neon .themed-play-btn, .arcade-neon .category-close-btn { background-color: #ff2a85; color: #ffffff; border: 2px solid #39ff14; }
+
+/* 3. SKILL/LEVEL: SKY + GRASS GROUND + WHITE BOXES */
+.category-world.skill-meadow {
+  background: linear-gradient(to bottom, #9fd8ff 0%, #d8f1ff 82%, #6ab04c 82%, #4b8b3b 100%);
+  color: #243b2e;
+  padding-bottom: 4rem;
+}
+.skill-meadow .category-banner, .skill-meadow .themed-game-card, .skill-meadow .category-console { background-color: #ffffff; border: 3px solid #3a7d44; box-shadow: 5px 5px 0 #6ab04c; }
+.skill-meadow .themed-badge, .skill-meadow .themed-play-btn, .skill-meadow .category-close-btn { background-color: #6ab04c; color: #ffffff; border: 2px solid #243b2e; }
+
+/* 4. SIMULATION: SOFT PINK & WHITE CHIBI VILLAGE */
+.category-world.sim-village {
+  background-color: #fff5f8;
+  color: #4a2c38;
+  background-image:
+    radial-gradient(#ffc2d4 2.5px, transparent 2.5px),
+    radial-gradient(#ffe5ec 2.5px, #fff5f8 2.5px);
+  background-size: 32px 32px;
+  background-position: 0 0, 16px 16px;
+}
+.sim-village .category-banner, .sim-village .themed-game-card, .sim-village .category-console { background-color: #ffffff; border: 3px solid #e5989b; box-shadow: 5px 5px 0 #ffc2d4; }
+.sim-village .themed-badge, .sim-village .themed-play-btn, .sim-village .category-close-btn { background-color: #ff9ebb; color: #4a2c38; border: 2px solid #d47a96; }
+
+/* 5. DESIGN/DECOR: PICNIC TABLECLOTH + WAFFLE BEIGE BOXES */
+.category-world.design-picnic {
+  background-color: #ffffff;
+  color: #4a3222;
+  background-image:
+    linear-gradient(45deg, rgba(169, 132, 103, 0.25) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(169, 132, 103, 0.25) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(221, 190, 169, 0.45) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(221, 190, 169, 0.45) 75%);
+  background-size: 48px 48px;
+  background-position: 0 0, 0 24px, 24px -24px, -24px 0;
+}
+.design-picnic .category-banner, .design-picnic .themed-game-card, .design-picnic .category-console { background-color: #f5e6d3; border: 3px solid #7f5539; box-shadow: 5px 5px 0 #b08968; }
+.design-picnic .themed-badge, .design-picnic .themed-play-btn, .design-picnic .category-close-btn { background-color: #7f5539; color: #fff8f0; border: 2px solid #4a3222; }
