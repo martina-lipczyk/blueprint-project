@@ -1,49 +1,5 @@
 /*all custom fonts*/
 @font-face {
-    font-family: 'Matcha Style';
-    src: url('/fonts/matcha/MatchaStyle_1.woff2') format('woff2'),
-        url('/fonts/matcha/MatchaStyle_1.woff') format('woff');
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Matcha Style';
-    src: url('/fonts/matcha/MatchaStyle_2.woff2') format('woff2'),
-        url('/fonts/matcha/MatchaStyle_2.woff') format('woff');
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Fragment Core';
-    src: url('/fonts/fragment/FragmentCoreRom.woff2') format('woff2'),
-        url('/fonts/fragment/FragmentCoreRom.woff') format('woff');
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Fragment Core';
-    src: url('/fonts/fragment/FragmentCoreRom_1.woff2') format('woff2'),
-        url('/fonts/fragment/FragmentCoreRom_1.woff') format('woff');
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Husky Stash';
-    src: url('/fonts/huskyStash/HuskyStash-Regular.woff2') format('woff2'),
-        url('/fonts/huskyStash/HuskyStash-Regular.woff') format('woff');
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-}
-@font-face {
     font-family: 'Metropolis';
     src: url('/fonts/metro/MetropolisNF.woff2') format('woff2'),
         url('/fonts/metro/MetropolisNF.woff') format('woff');
